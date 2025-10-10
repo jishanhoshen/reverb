@@ -1,66 +1,340 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mobile-Based Chat System with Laravel Reverb
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A real-time chat system that allows users to connect and communicate using their mobile numbers without authentication. Built with Laravel Reverb for WebSocket functionality.
 
-## About Laravel
+## 🚀 Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Mobile Number Based Connection**: Users connect using their mobile numbers
+- **Real-time Messaging**: Instant message delivery via WebSocket
+- **No Authentication Required**: Simple mobile number-based system
+- **Direct Messaging**: Send messages to specific mobile numbers
+- **Modern UI**: Clean, responsive chat interface
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📋 Prerequisites
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.1 or higher
+- Composer
+- Node.js and npm
+- MySQL database
+- Laravel 11.x
 
-## Learning Laravel
+## 🛠️ Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Clone and Setup
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+# Navigate to the project directory
+cd /path/to/your/project
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# Install PHP dependencies
+composer install
 
-## Laravel Sponsors
+# Install Node.js dependencies
+npm install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Environment Configuration
 
-### Premium Partners
+Copy the `.env.example` file and configure your environment:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+cp .env.example .env
+```
 
-## Contributing
+Update the following variables in your `.env` file:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```env
+# Database Configuration
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_database_name
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
 
-## Code of Conduct
+# Broadcasting Configuration
+BROADCAST_CONNECTION=reverb
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Reverb Configuration
+REVERB_APP_ID=614954
+REVERB_APP_KEY=idmqd5u7pcpy0pam4a2z
+REVERB_APP_SECRET=ijnougbj6uygizjvi1xx
+REVERB_HOST=127.0.0.1
+REVERB_PORT=4090
+REVERB_SCHEME=http
+REVERB_SERVER_HOST=127.0.0.1
+REVERB_SERVER_PORT=4090
 
-## Security Vulnerabilities
+# Frontend Configuration
+VITE_REVERB_APP_KEY="${REVERB_APP_KEY}"
+VITE_REVERB_HOST="${REVERB_HOST}"
+VITE_REVERB_PORT="${REVERB_PORT}"
+VITE_REVERB_SCHEME="${REVERB_SCHEME}"
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Application Setup
 
-## License
+```bash
+# Generate application key
+php artisan key:generate
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Run database migrations
+php artisan migrate
+
+# Build frontend assets (optional)
+npm run build
+```
+
+## 🚀 Running the Application
+
+### 1. Start Laravel Development Server
+
+```bash
+# Start Laravel server on port 8001
+php artisan serve --port=8001
+```
+
+### 2. Start Laravel Reverb WebSocket Server
+
+```bash
+# Start Reverb server on port 4090
+php artisan reverb:start
+```
+
+**Alternative with custom configuration:**
+```bash
+REVERB_HOST=127.0.0.1 REVERB_PORT=4090 REVERB_SCHEME=http php artisan reverb:start
+```
+
+### 3. Access the Application
+
+- **Laravel App**: http://localhost:8001
+- **WebSocket Server**: ws://127.0.0.1:4090
+- **Frontend Chat**: Open `frontend/index.html` in your browser
+
+## 📱 How to Use
+
+### 1. Open the Chat Interface
+
+Open the `frontend/index.html` file in your web browser.
+
+### 2. Configure Mobile Numbers
+
+- **Your Mobile Number**: Enter your mobile number (e.g., 01757808214)
+- **Chat With**: Enter the target mobile number (e.g., 01757808215)
+- Click **"Start Chat"**
+
+### 3. Start Messaging
+
+- Type your message in the input field
+- Press Enter or click the send button
+- Messages will appear in real-time
+
+## 🔧 Configuration
+
+### Frontend Configuration
+
+Update the configuration in `frontend/index.html`:
+
+```javascript
+const config = {
+    baseUrl: 'http://localhost:8001', // Laravel app URL
+    socketUrl: '127.0.0.1', // Reverb server host
+    socketPort: 4090, // Reverb server port
+    pusherKey: 'idmqd5u7pcpy0pam4a2z', // Reverb app key
+    pusherCluster: 'mt1'
+};
+```
+
+### Backend Configuration
+
+#### Broadcasting Configuration (`config/broadcasting.php`)
+
+The system is configured to use Laravel Reverb:
+
+```php
+'reverb' => [
+    'driver' => 'reverb',
+    'key' => env('REVERB_APP_KEY'),
+    'secret' => env('REVERB_APP_SECRET'),
+    'app_id' => env('REVERB_APP_ID'),
+    'options' => [
+        'host' => env('REVERB_HOST', '127.0.0.1'),
+        'port' => env('REVERB_PORT', 4090),
+        'scheme' => env('REVERB_SCHEME', 'http'),
+        'useTLS' => env('REVERB_SCHEME', 'http') === 'https',
+    ],
+],
+```
+
+## 📡 API Endpoints
+
+### Chat API
+
+- **POST** `/api/chat/send` - Send a message
+  ```json
+  {
+    "message": "Hello!",
+    "from_mobile": "01757808214",
+    "to_mobile": "01757808215"
+  }
+  ```
+
+- **GET** `/api/chat/history` - Get chat history (placeholder)
+
+### Test Endpoints
+
+- **GET** `/broadcast` - Test broadcast functionality
+
+## 🏗️ Project Structure
+
+```
+reverb/
+├── app/
+│   ├── Events/
+│   │   └── MessageEvent.php          # Message broadcasting event
+│   └── Http/Controllers/
+│       └── Controller.php            # Chat API controller
+├── config/
+│   ├── broadcasting.php              # Broadcasting configuration
+│   └── reverb.php                    # Reverb server configuration
+├── routes/
+│   ├── web.php                       # Web routes
+│   └── api.php                       # API routes
+├── frontend/
+│   └── index.html                    # Chat interface
+└── README.md                         # This file
+```
+
+## 🔍 Troubleshooting
+
+### Common Issues
+
+#### 1. WebSocket Connection Failed
+
+**Symptoms**: "Socket server unavailable" or connection errors
+
+**Solutions**:
+- Ensure Reverb server is running: `php artisan reverb:start`
+- Check if port 4090 is available: `netstat -tlnp | grep :4090`
+- Verify Reverb configuration in `.env`
+
+#### 2. Messages Not Received
+
+**Symptoms**: Messages sent but not received
+
+**Solutions**:
+- Check browser console for WebSocket connection logs
+- Verify channel subscription: Look for "Successfully subscribed to mobile chat channel"
+- Check Laravel logs: `tail -f storage/logs/laravel.log`
+
+#### 3. CSRF Token Errors
+
+**Symptoms**: 419 CSRF token mismatch
+
+**Solutions**:
+- API routes are configured without CSRF protection
+- Ensure you're using the correct API endpoints
+
+#### 4. Port Conflicts
+
+**Symptoms**: Server won't start or connection refused
+
+**Solutions**:
+- Change ports in configuration if needed
+- Update both Laravel server and Reverb server ports
+- Update frontend configuration accordingly
+
+### Debugging
+
+#### Enable Debug Logging
+
+Add to your `.env` file:
+```env
+LOG_LEVEL=debug
+REVERB_DEBUG=true
+```
+
+#### Check Server Status
+
+```bash
+# Check if Laravel server is running
+curl http://localhost:8001
+
+# Check if Reverb server is running
+curl http://127.0.0.1:4090
+
+# Check Laravel logs
+tail -f storage/logs/laravel.log
+```
+
+## 🚀 Production Deployment
+
+### 1. Environment Setup
+
+```bash
+# Set production environment
+APP_ENV=production
+APP_DEBUG=false
+
+# Use HTTPS for Reverb
+REVERB_SCHEME=https
+REVERB_PORT=443
+```
+
+### 2. Server Configuration
+
+- Use a reverse proxy (Nginx/Apache) for Laravel app
+- Configure SSL certificates for HTTPS
+- Set up proper firewall rules
+- Use process manager (PM2, Supervisor) for Reverb server
+
+### 3. Security Considerations
+
+- Implement rate limiting
+- Add input validation
+- Use HTTPS in production
+- Consider adding authentication for production use
+
+## 📝 Development
+
+### Adding New Features
+
+1. **New Message Types**: Extend `MessageEvent.php`
+2. **Database Storage**: Add message persistence
+3. **User Management**: Add user authentication
+4. **File Sharing**: Add file upload functionality
+
+### Testing
+
+```bash
+# Run tests
+php artisan test
+
+# Test WebSocket connection
+curl http://localhost:8001/broadcast
+```
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a Pull Request
+
+## 📞 Support
+
+For support and questions:
+- Check the troubleshooting section
+- Review Laravel Reverb documentation
+- Check browser console for errors
+- Review Laravel logs for server-side issues
+
+---
+
+**Happy Chatting! 🎉**
